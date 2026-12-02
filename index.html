@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BeBodywise Guide: know how to use it, see that it works</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Coolvetica is a licensed font: add your own @font-face here and it will take over the body text automatically.
+@font-face{font-family:Coolvetica;src:url(data:font/woff2;base64,...)} */
+:root{--w:#fff;--n:#08124a;--nb:#2a47ff;--ac:#6fe0ff;--g:#8e97a8;--gl:#eef0f5;--gm:#d6dbe7;--ink:#0b1440;
+--h:'Futura','Jost','Century Gothic','Trebuchet MS',sans-serif;--b:'Coolvetica','Helvetica Neue',Arial,sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em;color:var(--n)}
+h1{font-size:clamp(40px,6vw,76px)}h2{font-size:clamp(30px,4vw,48px)}h3{font-size:21px}
+p{margin:0}.mut{color:#5a6384}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}.navy .wrap{position:relative}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--gl)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:600 24px var(--h);color:var(--n);text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;margin-left:28px;font-size:15px}nav a:hover{color:var(--nb)}
+.btn{display:inline-block;border:0;border-radius:999px;background:linear-gradient(120deg,var(--n),var(--nb));color:#fff;font:500 16px var(--h);padding:15px 30px;cursor:pointer;text-decoration:none;box-shadow:0 10px 30px -10px var(--nb);transition:transform .2s,background .2s}
+.btn:hover{background:var(--nb);transform:translateY(-2px)}.btn.o{background:#fff;color:var(--n);border:1.5px solid var(--n);box-shadow:none}
+:focus-visible{outline:3px solid var(--nb);outline-offset:3px}
+/* hero */
+.hero{padding:72px 0 0;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero p{font-size:20px;max-width:30em;margin:24px 0 36px}.hero .btn+.btn{margin-left:12px}
+.stage{position:relative;height:520px}
+.orb{position:absolute;inset:40px 10px 20px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff 0,#eaefff 28%,#b9c6ff 62%,#6f87ff 100%);box-shadow:inset -30px -40px 80px rgba(10,27,140,.22),0 50px 90px -40px rgba(10,27,140,.5)}
+.stage svg.p{position:absolute;filter:drop-shadow(0 30px 28px rgba(10,27,140,.28));animation:fl 7s ease-in-out infinite}
+.b1{left:14%;bottom:18%;width:150px}.b2{left:42%;bottom:26%;width:190px;animation-delay:-2s!important}.b3{right:8%;bottom:16%;width:120px;animation-delay:-4s!important}
+@keyframes fl{50%{transform:translateY(-18px) rotate(1.5deg)}}
+.bub{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0,rgba(255,255,255,.55) 22%,rgba(160,180,255,.18) 60%,rgba(255,255,255,.5) 100%);border:1px solid rgba(255,255,255,.8);animation:up linear infinite}
+@keyframes up{to{transform:translateY(-560px) translateX(20px);opacity:0}}
+.hero{background:radial-gradient(circle at 80% 30%,rgba(60,90,255,.55),transparent 50%),linear-gradient(150deg,#050b34,#08124a 55%,#14238f);padding-bottom:88px}
+.hero h1{color:#fff}.hero p{color:#cdd6ff}
+.hero .btn{background:linear-gradient(120deg,#6fe0ff,#fff);color:var(--n);box-shadow:0 12px 34px -12px #6fe0ff}.hero .btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.ph{background:var(--img,none) center/cover,var(--fb)}
+.stage.photo .p,.stage.photo .orb{display:none}.stage.photo{background:var(--img) center/contain no-repeat}
+.s1{--fb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 30% 20%,#f6dcc9,transparent 55%),linear-gradient(160deg,#e9bf9f,#b87d58)}
+.s2,.f1{--fb:radial-gradient(circle at 20% 30%,#fff 0 9%,transparent 10%),radial-gradient(circle at 45% 18%,#fff 0 12%,transparent 13%),radial-gradient(circle at 70% 35%,#fff 0 10%,transparent 11%),radial-gradient(circle at 35% 55%,#f2f7ff 0 14%,transparent 15%),radial-gradient(circle at 80% 60%,#fff 0 11%,transparent 12%),linear-gradient(160deg,#cfe0ff,#7aa0ff)}
+.s3{--fb:radial-gradient(ellipse at 50% 85%,#fff 0 6%,rgba(255,255,255,.6) 14%,transparent 40%),radial-gradient(circle at 30% 25%,rgba(255,255,255,.9) 0 3%,transparent 4%),radial-gradient(circle at 70% 18%,rgba(255,255,255,.9) 0 2%,transparent 3%),linear-gradient(170deg,#8fe6ff,#2a7bff 70%,#0a1b8c)}
+.f2{--fb:radial-gradient(ellipse at 30% 40%,#fff 0 25%,transparent 55%),radial-gradient(ellipse at 70% 60%,#f4efe9 0 30%,transparent 60%),linear-gradient(135deg,#f7f3ee,#e6dfd6)}
+.f3{--fb:repeating-linear-gradient(100deg,rgba(255,255,255,.25) 0 6px,transparent 6px 22px),linear-gradient(160deg,#9bf0ff,#2f7dff)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}.strip figure,.lab figure{margin:0;height:200px;border-radius:20px;border:1px solid var(--gm);position:relative;overflow:hidden;box-shadow:0 20px 40px -28px var(--n)}
+.strip figcaption,.lab figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;color:#fff;font:500 15px var(--h);background:linear-gradient(transparent,rgba(5,11,52,.8))}
+.lab{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.lab figure{height:340px}.lab small{display:block;font:400 14px var(--b);opacity:.8}
+.t1,.t2,.t3{--fb:radial-gradient(circle at 50% 20%,rgba(111,224,255,.35),transparent 60%),linear-gradient(180deg,#0a1b8c,#050b34)}
+.lab figure:before{content:"";position:absolute;left:50%;top:36px;width:56px;height:210px;margin-left:-28px;border-radius:8px 8px 30px 30px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 40%,rgba(255,255,255,.25)),linear-gradient(180deg,transparent 40%,var(--lq) 40%);border:1.5px solid rgba(255,255,255,.55)}
+.t1{--lq:#6fe0ff}.t2{--lq:#fff}.t3{--lq:#9aa8ff}.lab figure.on:before{display:none}
+/* steps */
+.band{background:linear-gradient(180deg,#fff,#eef1fb 60%,#fff)}.head{max-width:620px;margin-bottom:56px}.head p{margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--gm);border-radius:28px;padding:32px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate}
+.card .n{font:500 14px var(--h);position:absolute;top:28px;left:32px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5);padding:4px 14px;border-radius:999px}.card p{margin-top:10px;color:#e6ebff}.card h3{color:#fff}
+.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,11,52,0) 25%,rgba(5,11,52,.85))}
+/* guide */
+.panel{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:start}
+.form{background:linear-gradient(160deg,#fff,#eef1fb);border:1px solid var(--gm);border-radius:28px;padding:32px;position:sticky;top:96px;box-shadow:0 30px 60px -40px var(--n)}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font:500 16px var(--h);color:var(--n);margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0}.chips label{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--gm);font-size:15px;cursor:pointer;transition:.2s}
+.chips input:checked+label{background:var(--n);color:#fff;border-color:var(--n)}.chips input:focus-visible+label{outline:3px solid var(--nb);outline-offset:2px}
+.empty{border:1.5px dashed var(--gm);border-radius:32px;padding:80px 32px;text-align:center;color:var(--g)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.fact{border-radius:24px;background:var(--n);color:#fff;padding:24px;background-image:radial-gradient(circle at 90% 0,rgba(120,150,255,.55),transparent 55%)}
+.fact b{font:500 14px var(--h);opacity:.7;display:block;margin-bottom:6px}
+.ph3{display:grid;gap:14px}.phase{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;border:1px solid var(--gm);border-radius:24px;padding:22px 26px;transition:.3s}
+.phase.on{border-color:var(--nb);box-shadow:0 18px 40px -22px var(--nb)}.phase small{color:var(--g);font-size:14px;display:block}
+.phase h3{font-size:18px}.dots{display:flex;gap:5px}.dots i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:normal 11px var(--h);background:var(--gl);color:var(--g)}
+.dots i.on{background:var(--n);color:#fff}
+.note{margin-top:18px;font-size:15px;color:#5a6384}
+/* tracker */
+.navy{background:var(--n);color:#fff;position:relative;overflow:hidden;background-image:radial-gradient(circle at 85% 10%,rgba(80,110,255,.55),transparent 45%)}
+.navy h2,.navy h3{color:#fff}.navy .mut{color:#b9c3ee}
+.navy:before{content:"";position:absolute;left:-120px;bottom:-140px;width:460px;height:340px;border-radius:60% 40% 55% 45%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,.04) 70%);filter:blur(2px)}
+.track{display:grid;grid-template-columns:360px 1fr;gap:40px;position:relative}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:28px;backdrop-filter:blur(8px)}
+.glass label{display:block;margin-bottom:18px;font-size:15px}.glass output{float:right;font:500 15px var(--h)}
+input[type=range]{width:100%;accent-color:#fff}input[type=number]{width:70px;border-radius:10px;border:0;padding:6px 8px;font:inherit}
+.btn.l{background:#fff;color:var(--n);box-shadow:none}.btn.l:hover{background:var(--gl)}
+.verdict{margin-top:20px;border-radius:20px;padding:20px 22px;background:#fff;color:var(--ink)}.verdict b{font:500 19px var(--h);color:var(--n);display:block;margin-bottom:4px}
+svg.ch{width:100%;height:auto}.leg{display:flex;gap:20px;font-size:14px;color:#b9c3ee;margin-top:10px;flex-wrap:wrap}
+/* combine + skins */
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pair{border:1px solid var(--gm);border-radius:22px;padding:20px 22px;background:#fff}.pair b{font:500 17px var(--h);color:var(--n)}
+.tag{display:inline-block;margin:8px 0;padding:3px 12px;border-radius:999px;font-size:13px;background:var(--gl);color:#2f3a66}
+.tag.ok{background:var(--n);color:#fff}.tag.no{background:#fff;border:1.5px solid var(--n);color:var(--n)}
+.tones{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.tone{text-align:center;font-size:14px;color:#cfd8ff}.tone b{font:500 16px var(--h);color:#fff}.tone i{background-size:cover!important;background-position:center!important}
+.tone i{display:block;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;margin-bottom:12px;background:var(--img,none),radial-gradient(circle at 38% 28%,rgba(255,255,255,.55),transparent 42%),linear-gradient(170deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 24px 40px -24px rgba(10,27,140,.5)}
+footer{padding:56px 0;background:#050b34;color:#9fb0ee;font-size:14px}
+@media(max-width:900px){nav{display:none}.hero .wrap,.panel,.track,.steps,.facts,.pairs{grid-template-columns:1fr}.stage{height:420px}.form{position:static}.tones{grid-template-columns:repeat(3,1fr)}.phase{grid-template-columns:1fr}section{padding:72px 0}.hero .btn+.btn{margin:12px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#0a1b8c"/><stop offset=".45" stop-color="#3a56ff"/><stop offset="1" stop-color="#0a1b8c"/></linearGradient>
+<linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#dfe3ef"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#cfd5e6"/></linearGradient>
+<symbol id="bt" viewBox="0 0 120 250"><rect x="40" y="2" width="40" height="12" rx="5" fill="#8e97a8"/><rect x="54" y="12" width="12" height="28" fill="#aab1c2"/><rect x="34" y="38" width="52" height="18" rx="6" fill="url(#gb)"/><rect x="12" y="54" width="96" height="190" rx="26" fill="url(#gw)" stroke="#cdd3e4"/><rect x="12" y="112" width="96" height="84" fill="url(#gb)"/><text x="60" y="148" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="600">bebodywise</text><text x="60" y="168" text-anchor="middle" fill="#cfd8ff" font-family="Jost,sans-serif" font-size="9">ACTIVE CARE</text><rect x="24" y="64" width="9" height="160" rx="4" fill="#fff" opacity=".7"/></symbol>
+<symbol id="tb" viewBox="0 0 100 250"><path d="M12 6h76l-8 196H20z" fill="url(#gw)" stroke="#cdd3e4"/><rect x="12" y="2" width="76" height="12" rx="4" fill="#aab1c2"/><rect x="22" y="80" width="56" height="76" fill="url(#gb)"/><text x="50" y="116" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="9" font-weight="600">bebodywise</text><text x="50" y="134" text-anchor="middle" fill="#cfd8ff" font-family="Jost,sans-serif" font-size="8">LACTIC 5%</text><rect x="26" y="200" width="48" height="44" rx="8" fill="url(#gb)"/></symbol>
+</defs></svg>
+
+<header><div class="wrap"><a class="logo" href="#top">bebodywise</a><nav><a href="#how">How it works</a><a href="#guide">My plan</a><a href="#track">Progress</a><a href="#science">Science</a><a href="#mix">Safe pairs</a><a href="#skins">Skin stories</a></nav><a class="btn" href="#guide" style="padding:10px 22px">Build my plan</a></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div><h1>Know how to use it. See that it works.</h1>
+ <p>Your BeBodywise active, explained for your skin: how much, how often, when to step up and what to expect, with a simple weekly check-in to show your progress.</p>
+ <a class="btn" href="#guide">Build my plan</a><a class="btn o" href="#how">How it works</a></div>
+ <div class="stage" id="stage" data-ph="hero"><div class="orb"></div>
+  <svg class="p b1" viewBox="0 0 100 250"><use href="#tb"/></svg><svg class="p b2" viewBox="0 0 120 250"><use href="#bt"/></svg><svg class="p b3" viewBox="0 0 120 250"><use href="#bt"/></svg></div>
+</div>
+</section>
+
+<section class="band" id="how" style="padding-top:48px"><div class="wrap">
+ <div class="head"><h2>Guidance that starts after checkout</h2><p class="mut">Active ingredients work when frequency, quantity and patience are right. Most of us are left to guess. Three steps take the guessing out.</p></div>
+ <div class="steps">
+  <div class="card ph s1" data-ph="step1"><span class="n">Step 1</span><h3>Tell us about your skin</h3><p>Pick your product, skin type and how sensitive your skin feels.</p></div>
+  <div class="card ph s2" data-ph="step2"><span class="n">Step 2</span><h3>Follow a phased plan</h3><p>Exact amount, days of the week and when to step up, so skin adjusts gently.</p></div>
+  <div class="card ph s3" data-ph="step3"><span class="n">Step 3</span><h3>Check in, see the curve</h3><p>Rate your skin once a week and compare it with what is typical at that stage.</p></div>
+ </div></div></section>
+
+<section id="guide"><div class="wrap">
+ <div class="head"><h2>Your personal routine</h2><p class="mut">Choose your details. Your plan appears beside them and updates as you change anything.</p></div>
+ <div class="strip"><figure class="ph f1" data-ph="lather"><figcaption>Lather and texture</figcaption></figure><figure class="ph f2" data-ph="cream"><figcaption>Cream and lotion</figcaption></figure><figure class="ph f3" data-ph="water"><figcaption>Water and rinse</figcaption></figure></div>
+ <div class="panel">
+  <form class="form" id="f" onsubmit="return false">
+   <fieldset><legend>Product</legend><div class="chips" id="c-p"></div></fieldset>
+   <fieldset><legend>Skin type</legend><div class="chips" id="c-skin"></div></fieldset>
+   <fieldset><legend>How sensitive is your skin?</legend><div class="chips" id="c-sens"></div></fieldset>
+   <button class="btn" id="go" style="width:100%">Build my plan</button>
+  </form>
+  <div id="plan"><div class="empty">Your plan will appear here.</div></div>
+ </div></div></section>
+
+<section class="navy" id="track"><div class="wrap">
+ <div class="head"><h2>Is it working?</h2><p class="mut">Most actives need 4 to 8 weeks. A weekly check-in shows whether you are on the usual curve, so you keep going with confidence.</p></div>
+ <div class="track">
+  <div class="glass"><h3 style="margin-bottom:18px">Weekly check-in</h3>
+   <label>Week of use <input type="number" id="wk" min="0" max="12" value="1"></label>
+   <label>Active spots or rough patches <output id="o1">2</output><input type="range" id="r1" min="0" max="5" value="2"></label>
+   <label>How smooth and clear it looks <output id="o2">3</output><input type="range" id="r2" min="0" max="5" value="3"></label>
+   <label>Irritation or dryness <output id="o3">0</output><input type="range" id="r3" min="0" max="5" value="0"></label>
+   <button class="btn l" id="sv" style="width:100%">Save check-in</button>
+   <button class="btn o" id="demo" style="width:100%;margin-top:10px;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Load a sample journey</button></div>
+  <div><div class="glass"><div id="chart"></div><div class="leg"><span>━ Your skin score</span><span>┅ Typical curve</span></div></div><div class="verdict" id="vd"><b>Add your first check-in</b>Your result and next steps will show here.</div></div>
+ </div></div></section>
+
+<section id="science"><div class="wrap"><div class="head"><h2>Clear science</h2><p class="mut">Salicylic acid clears oil from inside pores. Lactic acid loosens dull surface cells so skin feels smoother. Phased use lets skin adjust.</p></div>
+<div class="lab"><figure class="ph t1" data-ph="tube1"><figcaption>Salicylic acid, 1 to 2%<small>Clears pores</small></figcaption></figure><figure class="ph t2" data-ph="tube2"><figcaption>Lactic acid, 5%<small>Smooths texture</small></figcaption></figure><figure class="ph t3" data-ph="tube3"><figcaption>Phased use<small>Skin adjusts</small></figcaption></figure></div></div></section>
+
+<section id="mix"><div class="wrap">
+ <div class="head"><h2>What can I use alongside it?</h2><p class="mut" id="mixsub"></p></div>
+ <div class="pairs" id="pairs"></div></div></section>
+
+<section class="navy" id="skins"><div class="wrap">
+ <div class="head"><h2>Skin stories</h2><p class="mut">Every shade and skin type. Plans adapt to you, not to a single ideal.</p></div>
+ <div class="tones" id="tones"></div></div></section>
+</main>
+<footer><div class="wrap">Concept prototype. General guidance only, not medical advice. Do a patch test first and speak to a dermatologist if irritation continues. Check-ins are saved only in this browser.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),pad=n=>n;
+const PHOTOS={}; /* add photos as data URIs, e.g. hero:'data:image/jpeg;base64,...'. Keys: hero, step1, step2, step3, lather, cream, water, tube1, tube2, tube3, skin1 to skin6 */
+function applyPh(){document.querySelectorAll('[data-ph]').forEach(e=>{const u=PHOTOS[e.dataset.ph];if(u){e.style.setProperty('--img',`url(${u})`);e.classList.add('on');if(e.id==='stage')e.classList.add('photo')}})}
+let S={p:'wash',skin:'oily',sens:'normal',t0:null,log:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bwg')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bwg',JSON.stringify(S))}catch(e){}};
+const WASH={low:[['Once a day',7],['Twice a day',7],['Twice a day',7]],normal:[['Once a day',7],['Once a day',7],['Twice a day, if skin feels comfortable',7]],high:[['Every other day',4],['Once a day',7],['Once a day',7]]};
+const PR={
+wash:{n:'1% Salicylic Acid Body Wash',fam:'sa',q:'A coin-sized amount per area. Lather it, leave for 60 seconds, then rinse.',a:'Back, chest and shoulders',tl:'Calmer skin often shows by week 4 to 8, clearer skin by week 12.',ph:WASH},
+face:{n:'2% Salicylic Acid Face Wash',fam:'sa',q:'A pea-sized amount. Massage for 30 seconds, rinse with lukewarm water.',a:'Face, avoiding eyes and lips',tl:'Fewer breakouts often show by week 4 to 8.',ph:WASH},
+lotion:{n:'5% Lactic Acid Body Lotion',fam:'la',q:'A palm-sized amount per leg and less per arm. Skip broken or sunburnt skin.',a:'Arms, legs and rough patches',tl:'Smoother texture often shows by week 4 to 6.',
+ ph:{low:[['3 nights a week',3],['4 nights a week',4],['Every other night',4]],normal:[['2 nights a week',2],['3 nights a week',3],['4 nights a week',4]],high:[['Once a week',1],['2 nights a week',2],['3 nights a week',3]]}}};
+const TITLES=['Weeks 1 to 2','Weeks 3 to 4','Week 5 onwards'],NAMES=['Settle in','Step up','Hold steady'];
+function chips(id,key,opts){$(id).innerHTML=opts.map(([v,l])=>`<span><input type="radio" name="${key}" id="${key}-${v}" value="${v}" ${S[key]===v?'checked':''}><label for="${key}-${v}">${l}</label></span>`).join('');
+ $(id).onchange=e=>{S[key]=e.target.value;if(S.t0)plan();mix();save()}}
+chips('#c-p','p',[['wash','Body wash'],['lotion','Body lotion'],['face','Face wash']]);
+chips('#c-skin','skin',[['oily','Oily'],['combo','Combination'],['dry','Dry']]);
+chips('#c-sens','sens',[['low','Rarely reacts'],['normal','Normal'],['high','Easily irritated']]);
+const wkNow=()=>Math.max(1,Math.min(12,Math.floor((Date.now()-S.t0)/6048e5)+1));
+const dots=d=>{const on=new Set(Array.from({length:d},(_,i)=>Math.round(i*7/d)));return[...'MTWTFSS'].map((c,i)=>`<i class="${on.has(i)?'on':''}">${c}</i>`).join('')};
+function plan(){
+ const p=PR[S.p],ph=p.ph[S.sens],wk=wkNow(),a=wk<=2?0:wk<=4?1:2;
+ const tip=S.skin==='dry'?'Dry skin: moisturise straight after, and stay one extra week in each phase.':S.skin==='oily'?'Oily skin copes well. Do not scrub harder; the active does the work.':'Combination skin: start with the oilier areas, then expand.';
+ $('#plan').innerHTML=`<div class="top"><div><h2 style="font-size:32px">${p.n}</h2><p class="mut">You are in week ${wk}</p></div><button class="btn o" id="rs" style="padding:10px 22px">Start again</button></div>
+ <div class="facts"><div class="fact"><b>How much</b>${p.q}</div><div class="fact"><b>Where</b>${p.a}<br><br><b>What to expect</b>${p.tl}</div></div>
+ <div class="ph3">${ph.map((x,i)=>`<div class="phase ${i===a?'on':''}"><div><small>${TITLES[i]}</small><h3>${NAMES[i]}</h3></div><div>${x[0]}${i===a?'<small>You are here</small>':''}</div><div class="dots" aria-label="${x[1]} days a week">${dots(x[1])}</div></div>`).join('')}</div>
+ <p class="note">${tip} Stop and see a dermatologist if stinging, burning or peeling persists.</p>`;
+ $('#rs').onclick=()=>{S.t0=null;S.log=[];save();$('#plan').innerHTML='<div class="empty">Your plan will appear here.</div>';draw()};
+ $('#wk').value=wk-1;draw()}
+$('#go').onclick=()=>{if(!S.t0)S.t0=Date.now();plan();mix();save();if(innerWidth<900)$('#plan').scrollIntoView({behavior:'smooth'})};
+/* tracker */
+['1','2','3'].forEach(n=>$('#r'+n).oninput=e=>$('#o'+n).textContent=e.target.value);
+const score=e=>((5-e[0])+e[1])*10;
+$('#sv').onclick=()=>{const w=Math.max(0,Math.min(12,+$('#wk').value||0));S.log=S.log.filter(x=>x.w!==w).concat({w,s:score([+$('#r1').value,+$('#r2').value]),i:+$('#r3').value}).sort((a,b)=>a.w-b.w);save();draw()};
+$('#demo').onclick=()=>{S.log=[[0,40,0],[2,42,1],[4,50,1],[6,58,0],[8,66,0]].map(([w,s,i])=>({w,s,i}));S.t0=S.t0||Date.now()-7*6048e5;save();plan();draw()};
+function draw(){
+ const L=S.log,b=L.length?L[0].s:40,X=w=>36+w*38,Y=s=>176-s*1.5,ex=w=>b+30*Math.min(1,Math.max(0,(w-1)/10));
+ let g='';for(let s=0;s<=100;s+=25)g+=`<line x1="36" x2="492" y1="${Y(s)}" y2="${Y(s)}" stroke="#fff" opacity=".15"/><text x="0" y="${Y(s)+4}" fill="#b9c3ee" font-size="11">${s}</text>`;
+ for(let w=0;w<=12;w+=2)g+=`<text x="${X(w)-4}" y="196" fill="#b9c3ee" font-size="11">${w}</text>`;
+ g+=`<polyline fill="none" stroke="#b9c3ee" stroke-dasharray="4 5" stroke-width="2" points="${Array.from({length:13},(_,w)=>X(w)+','+Y(ex(w))).join(' ')}"/>`;
+ if(L.length)g+=`<polyline fill="none" stroke="#fff" stroke-width="3" points="${L.map(e=>X(e.w)+','+Y(e.s)).join(' ')}"/>`+L.map(e=>`<circle cx="${X(e.w)}" cy="${Y(e.s)}" r="6" fill="#fff"/>`).join('');
+ $('#chart').innerHTML=`<svg class="ch" viewBox="0 0 500 204" role="img" aria-label="Skin score by week">${g}</svg>`;
+ const v=$('#vd');if(!L.length){v.innerHTML='<b>Add your first check-in</b>Your result and next steps will show here.';return}
+ const l=L[L.length-1],d=l.s-L[0].s,nx=new Date(Date.now()+7*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ let h,t;
+ if(l.i>=4){h='Skin is irritated';t='Drop back one phase, moisturise, and see a dermatologist if it continues.'}
+ else if(l.w<4||L.length<2){h='Too early to judge';t='Visible change usually starts around week 4. Keep following your plan.'}
+ else if(d>=8){h='It is working';t=`Your score is up ${d} points since week ${L[0].w}. Stay on your current phase.`}
+ else if(d>=0){h='Slow and steady';t='Small gains are normal. Hold your phase and check in again next week.'}
+ else{h='Not improving yet';t='Check you are using the right amount and days. If nothing shifts by week 8, ask a dermatologist.'}
+ v.innerHTML=`<b>${h}</b>${t}<br><small class="mut">Next check-in: ${nx}</small>`}
+/* safe pairs */
+const MIX={retinol:['Retinol',['c','Use on alternate nights, never together.'],['c','Use on alternate nights, never together.']],vitc:['Vitamin C',['g','Vitamin C in the morning, this at night.'],['c','Keep them in separate routines, morning and night.']],bp:['Benzoyl peroxide',['c','Both can dry skin. Add one at a time.'],['c','Add one at a time and watch for dryness.']],nia:['Niacinamide',['g','A gentle partner that helps with oil balance.'],['g','Works well together and supports the skin barrier.']],aha:['Another exfoliating acid',['n','Skip it on the same day to avoid irritation.'],['n','Skip it on the same day to avoid irritation.']],spf:['Sunscreen',['g','Use every morning. Actives make skin more sun sensitive.'],['g','Use every morning. Actives make skin more sun sensitive.']]};
+const TG={g:['ok','Pairs well'],c:['','Use with care'],n:['no','Avoid together']};
+function mix(){const p=PR[S.p],i=p.fam==='sa'?1:2;$('#mixsub').textContent=`Pairing guidance for your ${p.n}.`;
+ $('#pairs').innerHTML=Object.values(MIX).map(m=>{const r=m[i];return`<div class="pair"><b>${m[0]}</b><br><span class="tag ${TG[r[0]][0]}">${TG[r[0]][1]}</span><p class="mut" style="font-size:15px">${r[1]}</p></div>`}).join('')}
+/* visuals */
+const st=$('#stage');for(let k=0;k<16;k++){const s=8+Math.random()*34,e=document.createElement('i');e.className='bub';e.style.cssText=`width:${s}px;height:${s}px;left:${8+Math.random()*84}%;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;st.appendChild(e)}
+$('#tones').innerHTML=[['#f6d9c4','Oily, fair','Back breakouts, calmer by week 6'],['#ebc2a0','Combination, light','Face wash, fewer spots by week 8'],['#d09a6a','Dry, wheat','Lotion, smoother by week 5'],['#a86d45','Sensitive, tan','Slow start, steady gains'],['#7b4a2e','Acne-prone, deep','Body wash, clearer by week 10'],['#4d2e1d','Normal, rich','Texture care, glowing by week 6']].map(([c,l,s],k)=>`<div class="tone"><i class="ph" data-ph="skin${k+1}" style="--c:${c}"></i><b>${l}</b><br>${s}</div>`).join('');
+mix();if(S.t0)plan();draw();applyPh();
+</script>
+</body>
+</html>
